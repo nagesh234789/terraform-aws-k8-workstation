@@ -5,6 +5,14 @@ terraform {
       version = "6.33.0" # Terraform AWS provider version
     }
   }
+
+  backend "s3" {
+    bucket  = "sandh-roboshop-dev" # Replace with your unique bucket name
+    key     = "roboshop-k8-workstation"
+    region  = "us-east-1"
+    encrypt = true
+    use_lockfile   = true
+  }
 }
 
 provider "aws" {
